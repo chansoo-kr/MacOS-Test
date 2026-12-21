@@ -1,4 +1,0 @@
-Query chain:
- →Find: Target Application 'com.flexinote'
-  ↪︎Find: Descendants matching type StaticText
-    ↪︎Find: Elements matching predicate '"Calculus II" IN identifiers'

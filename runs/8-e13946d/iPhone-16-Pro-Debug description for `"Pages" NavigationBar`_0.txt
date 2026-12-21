@@ -1,4 +1,0 @@
-Query chain:
- →Find: Target Application 'com.flexinote'
-  ↪︎Find: Descendants matching type NavigationBar
-    ↪︎Find: Elements matching predicate '"Pages" IN identifiers'
