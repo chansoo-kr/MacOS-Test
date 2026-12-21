@@ -108,7 +108,7 @@ jobs:
         working-directory: app/iosApp
         run: xcodegen generate
 
-      - name: Build for the simulator
+      - name: Build the app and its UI tests for the simulator
         working-directory: app
         run: |
           set -o pipefail
@@ -120,16 +120,19 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build/sim \
             CODE_SIGNING_ALLOWED=NO \
-            build 2>&1 | tee build/xcodebuild-simulator.log | grep -E "error:|warning: .*Swift|BUILD|\*\* " || true
+            build-for-testing 2>&1 | tee build/xcodebuild-simulator.log | grep -E "error:|warning: .*Swift|BUILD|\*\* " || true
           grep -q "BUILD SUCCEEDED" build/xcodebuild-simulator.log
 
-      - name: Run in the simulators and take pictures
+      # The UI tests (iosApp/FlexiNoteUITests) walk through the app, check it and photograph each
+      # screen; the pictures come out as attachments of the test results, named
+      # <device>-<idiom>-<number>-<screen>.png. A failed test fails the step, after the pictures
+      # and the app's log have been kept.
+      - name: Run the UI tests in the simulators and keep their pictures
         if: ${{ inputs.simulator }}
         working-directory: app
         run: |
-          APP=$(find build/sim/Build/Products -name "Flexi-Note.app" -path "*iphonesimulator*" | head -1)
-          echo "app: $APP"
           mkdir -p shots
+          FAILED=0
           xcrun simctl list devices available
           # The first iPad Pro and the first iPhone Pro the image has, whatever their generation.
           for NAME in "iPad Pro 13-inch" "iPhone [0-9]+ Pro \("; do
@@ -137,21 +140,46 @@ jobs:
             UDID=$(echo "$LINE" | grep -oE '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}' | head -1)
             if [ -z "$UDID" ]; then echo "no simulator like $NAME"; continue; fi
             SLUG=$(echo "$LINE" | sed -E 's/^ +//; s/ \([0-9A-F-]{36}\).*//; s/[^A-Za-z0-9]+/-/g')
+            echo "::group::$SLUG"
             xcrun simctl boot "$UDID"
             xcrun simctl bootstatus "$UDID" -b
-            xcrun simctl install "$UDID" "$APP"
-            xcrun simctl launch "$UDID" com.flexinote
-            sleep 8
-            xcrun simctl io "$UDID" screenshot "shots/$SLUG-library.png"
-            # Again, with a fresh note opened at once (the app reads this argument).
-            xcrun simctl terminate "$UDID" com.flexinote || true
-            xcrun simctl launch "$UDID" com.flexinote --open-new-note
-            sleep 10
-            xcrun simctl io "$UDID" screenshot "shots/$SLUG-note.png"
-            xcrun simctl spawn "$UDID" log show --last 2m --predicate 'process == "Flexi-Note"' --style compact > "shots/$SLUG-log.txt" || true
+            set +e
+            xcodebuild \
+              -project iosApp/FlexiNote.xcodeproj \
+              -scheme FlexiNote \
+              -destination "platform=iOS Simulator,id=$UDID" \
+              -derivedDataPath build/sim \
+              -resultBundlePath "build/$SLUG.xcresult" \
+              test-without-building > "build/xcodebuild-test-$SLUG.log" 2>&1
+            STATUS=$?
+            set -e
+            grep -E "Test Case|Test Suite .* (passed|failed)|error:|\*\* TEST" "build/xcodebuild-test-$SLUG.log" || true
+            if [ "$STATUS" -ne 0 ]; then echo "tests failed on $SLUG (xcodebuild exit $STATUS)"; FAILED=1; fi
+            xcrun xcresulttool get test-results summary --path "build/$SLUG.xcresult" > "shots/$SLUG-tests.json" 2>/dev/null || true
+            mkdir -p "build/attachments-$SLUG"
+            xcrun xcresulttool export attachments --path "build/$SLUG.xcresult" --output-path "build/attachments-$SLUG" || true
+            python3 - "$SLUG" "build/attachments-$SLUG" shots <<'PY'
+          import json, os, re, shutil, sys
+          slug, src, dst = sys.argv[1:4]
+          manifest = os.path.join(src, "manifest.json")
+          if not os.path.exists(manifest):
+              print("no attachments manifest for", slug)
+              sys.exit(0)
+          data = json.load(open(manifest))
+          tests = data if isinstance(data, list) else data.get("tests", data.get("attachments", []))
+          for test in tests:
+              for a in (test.get("attachments", [test]) if isinstance(test, dict) else []):
+                  name = a.get("suggestedHumanReadableName") or a.get("exportedFileName")
+                  if not name: continue
+                  name = re.sub(r"_[0-9A-Fa-f-]{36}", "", name)
+                  shutil.copy(os.path.join(src, a["exportedFileName"]), os.path.join(dst, f"{slug}-{name}"))
+          PY
+            xcrun simctl spawn "$UDID" log show --last 15m --predicate 'process == "Flexi-Note"' --style compact > "shots/$SLUG-log.txt" || true
             xcrun simctl shutdown "$UDID"
+            echo "::endgroup::"
           done
           ls -la shots
+          exit $FAILED
 
       - name: Build for a device (unsigned)
         if: ${{ inputs.device_build }}

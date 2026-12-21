@@ -12,10 +12,13 @@ a real device (off by default).
 
 Each run commits a folder `runs/<run number>-<app commit>/` here with:
 
-- `*-library.png` — the app as it opened in the iPad Pro and iPhone Pro simulators
-- `*-note.png` — the same, started with `--open-new-note`: a fresh note in the editor
-- `*-log.txt` — the app's own log from each simulator
-- `xcodebuild-*.log` — the full build output, where compile errors are
+- `<device>-<ipad|iphone>-<number>-<screen>.png` — the screens, photographed by the app's UI
+  tests (`iosApp/FlexiNoteUITests` in the app repository) as they walk through it on an iPad Pro
+  and an iPhone Pro: the library, the side list, the settings, a new note, writing, text, a
+  graph, the pages, the paper, the AI, the trash, dark
+- `<device>-tests.json` — which tests passed and failed on that device
+- `<device>-log.txt` — the app's own log from that simulator
+- `xcodebuild-*.log` — the full build and test output, where compile errors and failures are
 
 The `.ipa`, when asked for, is an artifact of the run (Actions > the run > Artifacts). It is not
 signed: sign and install it with Sideloadly or AltStore and your own Apple ID.
