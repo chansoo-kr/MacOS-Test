@@ -167,12 +167,19 @@ jobs:
               sys.exit(0)
           data = json.load(open(manifest))
           tests = data if isinstance(data, list) else data.get("tests", data.get("attachments", []))
+          kept = 0
           for test in tests:
               for a in (test.get("attachments", [test]) if isinstance(test, dict) else []):
-                  name = a.get("suggestedHumanReadableName") or a.get("exportedFileName")
-                  if not name: continue
+                  name = a.get("suggestedHumanReadableName") or a.get("exportedFileName") or ""
+                  # Only the pictures the tests take (ipad-07-editor-empty.png and the like): not
+                  # the UI snapshots, recordings and descriptions XCTest adds to a failure, whose
+                  # names Windows cannot even check out.
                   name = re.sub(r"_[0-9A-Fa-f-]{36}", "", name)
+                  name = re.sub(r"_\d+(\.png)$", r"\1", name)
+                  if not re.fullmatch(r"(ipad|iphone)-\d\d-[a-z0-9-]+\.png", name): continue
                   shutil.copy(os.path.join(src, a["exportedFileName"]), os.path.join(dst, f"{slug}-{name}"))
+                  kept += 1
+          print("pictures kept for", slug, ":", kept)
           PY
             xcrun simctl spawn "$UDID" log show --last 15m --predicate 'process == "Flexi-Note"' --style compact > "shots/$SLUG-log.txt" || true
             xcrun simctl shutdown "$UDID"
