@@ -6,7 +6,7 @@ name: iOS
 #
 # The app's source is read from Flexi-Note/Flexi-Note-Application with a read-only deploy key
 # (the APP_DEPLOY_KEY secret). Kotlin 2.5 builds Apple targets only on Apple silicon, which is
-# why this runs on macos-26 and not on a PC.
+# why this runs on GitHub's Apple silicon Mac and not on a PC.
 #
 # What a run leaves behind:
 #   runs/<number>-<sha>/     committed to this repository: pictures of the app in the iPad and
@@ -45,15 +45,20 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-26
+    # macos-15, not macos-26: both are Apple silicon, but macos-26 had no runner to give three
+    # times out of five in December 2026 ("not acquired by Runner of type hosted").
+    runs-on: macos-15
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
-      - name: Which Mac this is
+      - name: Which Mac this is, with its newest Xcode
         run: |
           uname -m
           sw_vers
+          ls -d /Applications/Xcode*.app
+          NEWEST=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$NEWEST"
           xcodebuild -version
 
       - name: Get the app's source
