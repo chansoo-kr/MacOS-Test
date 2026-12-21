@@ -13,6 +13,7 @@ a real device (off by default).
 Each run commits a folder `runs/<run number>-<app commit>/` here with:
 
 - `*-library.png` — the app as it opened in the iPad Pro and iPhone Pro simulators
+- `*-note.png` — the same, started with `--open-new-note`: a fresh note in the editor
 - `*-log.txt` — the app's own log from each simulator
 - `xcodebuild-*.log` — the full build output, where compile errors are
 
