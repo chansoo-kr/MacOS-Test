@@ -95,7 +95,9 @@ jobs:
 
       - name: Compile the shared module for the simulator
         working-directory: app
-        run: ./gradlew :shared:compileKotlinIosSimulatorArm64 --no-daemon
+        run: |
+          chmod +x gradlew   # the file is not executable in git
+          ./gradlew :shared:compileKotlinIosSimulatorArm64 --no-daemon
 
       - name: Generate the Xcode project
         working-directory: app/iosApp
