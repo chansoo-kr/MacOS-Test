@@ -1,0 +1,187 @@
+name: iOS
+
+# Builds Flexi-Note for iPhone and iPad on GitHub's Apple silicon Mac and keeps what came out of
+# it here, so the app repository stays free of test output. Started by hand: Actions > iOS >
+# Run workflow.
+#
+# The app's source is read from Flexi-Note/Flexi-Note-Application with a read-only deploy key
+# (the APP_DEPLOY_KEY secret). Kotlin 2.5 builds Apple targets only on Apple silicon, which is
+# why this runs on macos-26 and not on a PC.
+#
+# What a run leaves behind:
+#   runs/<number>-<sha>/     committed to this repository: pictures of the app in the iPad and
+#                            iPhone simulators, the app's log from them, xcodebuild's output
+#   Flexi-Note-ios.ipa       an artifact of the run, only when device_build is on: the device
+#                            build, unsigned. Sign and install it with Sideloadly or AltStore and
+#                            your own Apple ID.
+#
+# macOS minutes count ten times on GitHub Free, so this runs only when asked.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch, tag or commit of Flexi-Note-Application to build."
+        required: true
+        type: string
+        default: main
+      simulator:
+        description: "Run the app in the simulators and take pictures of it."
+        required: true
+        type: boolean
+        default: true
+      device_build:
+        description: "Also build for a real iPhone or iPad (unsigned .ipa)."
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Which Mac this is
+        run: |
+          uname -m
+          sw_vers
+          xcodebuild -version
+
+      - name: Get the app's source
+        env:
+          APP_DEPLOY_KEY: ${{ secrets.APP_DEPLOY_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$APP_DEPLOY_KEY" > ~/.ssh/app_deploy_key
+          chmod 600 ~/.ssh/app_deploy_key
+          ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/app_deploy_key -o IdentitiesOnly=yes"
+          # No submodules: the translations are the Android app's; the shared module and iosApp
+          # do not read them.
+          git clone --no-checkout git@github.com:Flexi-Note/Flexi-Note-Application.git app
+          cd app
+          git checkout --quiet "${{ inputs.ref }}"
+          echo "sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+          git log -1 --format='%h %s'
+        id: app
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          build-root-directory: app
+
+      - name: Keep the Kotlin/Native toolchain between runs
+        uses: actions/cache@v4
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('app/gradle/libs.versions.toml') }}
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Compile the shared module for the simulator
+        working-directory: app
+        run: ./gradlew :shared:compileKotlinIosSimulatorArm64 --no-daemon
+
+      - name: Generate the Xcode project
+        working-directory: app/iosApp
+        run: xcodegen generate
+
+      - name: Build for the simulator
+        working-directory: app
+        run: |
+          set -o pipefail
+          mkdir -p build
+          xcodebuild \
+            -project iosApp/FlexiNote.xcodeproj \
+            -scheme FlexiNote \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/sim \
+            CODE_SIGNING_ALLOWED=NO \
+            build 2>&1 | tee build/xcodebuild-simulator.log | grep -E "error:|warning: .*Swift|BUILD|\*\* " || true
+          grep -q "BUILD SUCCEEDED" build/xcodebuild-simulator.log
+
+      - name: Run in the simulators and take pictures
+        if: ${{ inputs.simulator }}
+        working-directory: app
+        run: |
+          APP=$(find build/sim/Build/Products -name "Flexi-Note.app" -path "*iphonesimulator*" | head -1)
+          echo "app: $APP"
+          mkdir -p shots
+          xcrun simctl list devices available
+          # The first iPad Pro and the first iPhone Pro the image has, whatever their generation.
+          for NAME in "iPad Pro 13-inch" "iPhone [0-9]+ Pro \("; do
+            LINE=$(xcrun simctl list devices available | grep -E "^ +$NAME" | head -1)
+            UDID=$(echo "$LINE" | grep -oE '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}' | head -1)
+            if [ -z "$UDID" ]; then echo "no simulator like $NAME"; continue; fi
+            SLUG=$(echo "$LINE" | sed -E 's/^ +//; s/ \([0-9A-F-]{36}\).*//; s/[^A-Za-z0-9]+/-/g')
+            xcrun simctl boot "$UDID"
+            xcrun simctl bootstatus "$UDID" -b
+            xcrun simctl install "$UDID" "$APP"
+            xcrun simctl launch "$UDID" com.flexinote
+            sleep 8
+            xcrun simctl io "$UDID" screenshot "shots/$SLUG-library.png"
+            xcrun simctl spawn "$UDID" log show --last 1m --predicate 'process == "Flexi-Note"' --style compact > "shots/$SLUG-log.txt" || true
+            xcrun simctl shutdown "$UDID"
+          done
+          ls -la shots
+
+      - name: Build for a device (unsigned)
+        if: ${{ inputs.device_build }}
+        working-directory: app
+        run: |
+          set -o pipefail
+          ./gradlew :shared:compileKotlinIosArm64 --no-daemon
+          xcodebuild \
+            -project iosApp/FlexiNote.xcodeproj \
+            -scheme FlexiNote \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/device \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee build/xcodebuild-device.log | grep -E "error:|BUILD|\*\* " || true
+          grep -q "BUILD SUCCEEDED" build/xcodebuild-device.log
+          APP=$(find build/device/Build/Products -name "Flexi-Note.app" -path "*iphoneos*" | head -1)
+          mkdir -p ipa/Payload && cp -R "$APP" ipa/Payload/
+          (cd ipa && zip -qry ../Flexi-Note-ios.ipa Payload)
+          ls -la Flexi-Note-ios.ipa
+
+      - name: Keep the device build
+        if: inputs.device_build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Flexi-Note-ios.ipa
+          path: app/Flexi-Note-ios.ipa
+
+      # Pictures and logs go into this repository, not the app's, and even when the build failed:
+      # the log is what says why.
+      - name: Keep the pictures and logs here
+        if: always() && steps.app.outcome == 'success'
+        run: |
+          RUN="runs/${{ github.run_number }}-${{ steps.app.outputs.sha }}"
+          mkdir -p "$RUN"
+          cp app/build/xcodebuild-*.log "$RUN"/ 2>/dev/null || true
+          cp app/shots/* "$RUN"/ 2>/dev/null || true
+          if [ -z "$(ls -A "$RUN")" ]; then echo "nothing to keep"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$RUN"
+          git commit -m "Run ${{ github.run_number }}: Flexi-Note-Application ${{ steps.app.outputs.sha }} (${{ job.status }})"
+          git pull --rebase --quiet
+          git push
+          echo "kept in $RUN"
