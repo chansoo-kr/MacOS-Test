@@ -175,8 +175,9 @@ jobs:
                   # the UI snapshots, recordings and descriptions XCTest adds to a failure, whose
                   # names Windows cannot even check out.
                   name = re.sub(r"_[0-9A-Fa-f-]{36}", "", name)
-                  name = re.sub(r"_\d+(\.png)$", r"\1", name)
-                  if not re.fullmatch(r"(ipad|iphone)-\d\d-[a-z0-9-]+\.png", name): continue
+                  name = re.sub(r"_\d+(\.(png|txt))$", r"\1", name)
+                  # ...and the element trees the tests write down when something is missing.
+                  if not re.fullmatch(r"(ipad|iphone)-(\d\d-[a-z0-9-]+\.png|tree-[a-z0-9-]+\.txt)", name): continue
                   shutil.copy(os.path.join(src, a["exportedFileName"]), os.path.join(dst, f"{slug}-{name}"))
                   kept += 1
           print("pictures kept for", slug, ":", kept)
