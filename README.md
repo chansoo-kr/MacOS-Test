@@ -17,6 +17,8 @@ Each run commits a folder `runs/<run number>-<app commit>/` here with:
   and an iPhone Pro: the library, the side list, the settings, a new note, writing, text, a
   graph, the pages, the paper, the AI, the trash, dark
 - `<device>-tests.json` — which tests passed and failed on that device
+- `<device>-<ipad|iphone>-tree-line<N>.txt` — the screen's element tree, written when the test at
+  that line of FlexiNoteUITests.swift did not find what it looked for
 - `<device>-log.txt` — the app's own log from that simulator
 - `xcodebuild-*.log` — the full build and test output, where compile errors and failures are
 
