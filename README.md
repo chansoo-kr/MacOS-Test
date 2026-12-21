@@ -27,5 +27,6 @@ translations submodule is not fetched: only the Android app reads it.
 ## Why GitHub's Mac
 
 Kotlin 2.5 builds Apple targets only on Apple silicon, and the Compose runtime and Room ship no
-library for the simulator of an Intel Mac. macOS minutes count ten times against GitHub Free's
-2,000 minutes a month, so the workflow runs only when started by hand.
+library for the simulator of an Intel Mac. This repository is public so that the Mac's minutes
+are free without limit; what each run leaves behind is therefore public too, which is why the
+device build is off unless asked for. The workflow runs only when started by hand.
