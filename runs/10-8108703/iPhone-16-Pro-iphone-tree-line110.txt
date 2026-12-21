@@ -1,0 +1,99 @@
+Optional(Attributes: Application, 0x101c461f0, pid: 30781, label: 'Flexi-Note'
+Element subtree:
+ →Application, 0x101c461f0, pid: 30781, label: 'Flexi-Note'
+    Window (Main), 0x101c41700, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x101c93730, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x101c946e0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x101c93f70, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x101c93b50, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x101c94800, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x101c94920, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x101c94a40, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x101c94b60, {{0.0, 0.0}, {402.0, 874.0}}
+                    NavigationBar, 0x101c94c80, {{0.0, 56.3}, {402.0, 148.0}}, identifier: 'Home'
+                      Button, 0x101c94da0, {{0.0, 56.3}, {109.0, 44.0}}, label: 'Flexi-Note'
+                      Button, 0x101c94ec0, {{296.3, 56.3}, {45.0, 44.0}}, label: 'New'
+                      Button, 0x101c94fe0, {{349.3, 56.3}, {44.7, 44.0}}, label: 'More'
+                      StaticText, 0x101c95100, {{16.0, 104.0}, {94.3, 40.7}}, label: 'Home'
+                      SearchField, 0x101c95220, {{16.0, 153.3}, {370.0, 36.0}}, label: 'Search notes', placeholderValue: 'Search notes'
+                        Image, 0x101c95340, {{22.0, 161.7}, {20.3, 18.7}}, identifier: 'magnifyingglass', label: 'Search'
+                    Other, 0x101c95460, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x101c95580, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x101c956a0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x101c957c0, {{0.0, 0.0}, {402.0, 874.0}}
+                            ScrollView, 0x101c95940, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x101c95a60, {{0.0, 204.3}, {402.0, 302.0}}
+                                Other, 0x101c95b80, {{55.7, 224.3}, {99.7, 261.7}}
+                                  Image, 0x101c95ca0, {{55.7, 224.3}, {99.7, 217.3}}
+                                  StaticText, 0x101c95dc0, {{75.3, 451.7}, {60.3, 18.0}}, label: 'Calculus'
+                                  StaticText, 0x101c95ee0, {{68.0, 471.7}, {75.0, 14.3}}, label: 'Dec 21, 2026'
+                              Other, 0x101c96000, {{369.0, 106.0}, {30.0, 712.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                Other, 0x101c96120, {{396.0, 541.0}, {3.0, 274.0}}
+                              Other, 0x101c96240, {{369.0, 106.0}, {30.0, 712.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                Other, 0x101c96360, {{396.0, 541.0}, {3.0, 274.0}}
+      Other, 0x101c96480, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x101c965a0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x101c966c0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x101c967e0, {{144.0, 100.7}, {250.0, 374.7}}
+            Other, 0x101c96900, {{144.0, 100.7}, {250.0, 374.7}}
+              Image, 0x101c96a20, {{-6.0, -49.3}, {550.0, 674.7}}
+              Other, 0x101c96b40, {{144.0, 100.7}, {250.0, 374.7}}
+                Other, 0x101c96c60, {{144.0, 100.7}, {250.0, 374.7}}
+                  Other, 0x101c96d80, {{144.0, 100.7}, {250.0, 374.7}}
+                CollectionView, 0x101c96ea0, {{144.0, 100.7}, {250.0, 874.0}}
+                  Cell, 0x101c96fc0, {{144.0, 100.7}, {250.0, 43.7}}
+                    Button, 0x101c970e0, {{144.0, 100.7}, {250.0, 43.7}}, label: 'Select'
+                  Other, 0x101c97200, {{144.0, 144.3}, {250.0, 8.0}}
+                  Cell, 0x101c97320, {{144.0, 152.3}, {250.0, 43.7}}
+                    Button, 0x101c97440, {{144.0, 152.3}, {250.0, 43.7}}, label: 'Last changed', Selected
+                      Image, 0x101c97560, {{155.0, 167.7}, {15.3, 13.7}}, identifier: 'checkmark', label: 'selected'
+                  Other, 0x101c97680, {{144.0, 196.0}, {250.0, 0.3}}
+                    Other, 0x101c977a0, {{144.0, 196.0}, {250.0, 0.3}}
+                      Other, 0x101c978c0, {{144.0, 196.0}, {250.0, 0.3}}
+                  Cell, 0x101c979e0, {{144.0, 196.3}, {250.0, 43.7}}
+                    Button, 0x101c97b00, {{144.0, 196.3}, {250.0, 43.7}}, label: 'Last opened'
+                  Other, 0x101c97c20, {{144.0, 240.0}, {250.0, 0.3}}
+                    Other, 0x101c97d40, {{144.0, 240.0}, {250.0, 0.3}}
+                      Other, 0x101c97e60, {{144.0, 240.0}, {250.0, 0.3}}
+                  Cell, 0x101c97f80, {{144.0, 240.3}, {250.0, 43.7}}
+                    Button, 0x101c980a0, {{144.0, 240.3}, {250.0, 43.7}}, label: 'Name'
+                  Other, 0x101c981c0, {{144.0, 284.0}, {250.0, 8.0}}
+                  Cell, 0x101c982e0, {{144.0, 292.0}, {250.0, 43.7}}
+                    Button, 0x101c98400, {{144.0, 292.0}, {250.0, 43.7}}, identifier: 'square.grid.2x2', label: 'Covers', Selected
+                      Image, 0x101c98520, {{155.0, 307.3}, {15.3, 13.7}}, identifier: 'checkmark', label: 'selected'
+                      Image, 0x101c98640, {{356.3, 305.3}, {19.3, 17.3}}, identifier: 'square.grid.2x2', label: 'Grid view'
+                  Other, 0x101c98760, {{144.0, 335.7}, {250.0, 0.3}}
+                    Other, 0x101c98880, {{144.0, 335.7}, {250.0, 0.3}}
+                      Other, 0x101c989a0, {{144.0, 335.7}, {250.0, 0.3}}
+                  Cell, 0x101c98ac0, {{144.0, 336.0}, {250.0, 43.7}}
+                    Button, 0x101c98be0, {{144.0, 336.0}, {250.0, 43.7}}, identifier: 'list.bullet', label: 'List'
+                      Image, 0x101c98d00, {{355.7, 350.7}, {21.0, 14.3}}, identifier: 'list.bullet', label: 'List'
+                  Other, 0x101c98e20, {{144.0, 379.7}, {250.0, 8.0}}
+                  Cell, 0x101c98f40, {{144.0, 387.7}, {250.0, 43.7}}
+                    Button, 0x101c99060, {{144.0, 387.7}, {250.0, 43.7}}, label: 'Large', Selected
+                      Image, 0x101c99180, {{155.0, 403.0}, {15.3, 13.7}}, identifier: 'checkmark', label: 'selected'
+                  Other, 0x101c992a0, {{144.0, 431.3}, {250.0, 0.3}}
+                    Other, 0x101c993c0, {{144.0, 431.3}, {250.0, 0.3}}
+                      Other, 0x101c994e0, {{144.0, 431.3}, {250.0, 0.3}}
+                  Cell, 0x101c99600, {{144.0, 431.7}, {250.0, 43.7}}
+                    Button, 0x101c99720, {{144.0, 431.7}, {250.0, 43.7}}, label: 'Small'
+                  Other, 0x101c99840, {{361.0, 111.7}, {30.0, 352.7}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                    Other, 0x101c99960, {{388.0, 114.7}, {3.0, 346.7}}
+                  Other, 0x101c99a80, {{144.0, 431.3}, {250.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x101c99ba0, {{147.0, 458.3}, {244.0, 3.0}}
+                  Other, 0x101c99cc0, {{361.0, 111.7}, {30.0, 352.7}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                    Other, 0x101c99de0, {{388.0, 114.7}, {3.0, 346.7}}
+                  Other, 0x101c99f00, {{144.0, 431.3}, {250.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                    Other, 0x101c9a020, {{147.0, 458.3}, {244.0, 3.0}}
+    Window, 0x101c9a140, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x101c9a260, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x101c9a380, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x101c9a4a0, {{0.0, 874.0}, {402.0, 233.0}}
+Path to element:
+ →Application, 0x101c461f0, pid: 30781, label: 'Flexi-Note'
+Query chain:
+ →Find: Target Application 'com.flexinote'
+  Output: {
+    Application, 0x101ca1ba0, pid: 30781, label: 'Flexi-Note'
+  }
+)

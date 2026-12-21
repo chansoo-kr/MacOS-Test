@@ -1,0 +1,108 @@
+Optional(Attributes: Application, 0x105bb5d30, pid: 12159, label: 'Flexi-Note'
+Element subtree:
+ →Application, 0x105bb5d30, pid: 12159, label: 'Flexi-Note'
+    Window (Main), 0x105bb5e50, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x105bb6210, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x105bb6330, {{0.0, 0.0}, {1032.0, 1376.0}}
+          Other, 0x105bb5f70, {{0.0, 0.0}, {1032.0, 1376.0}}
+            Other, 0x105bb6090, {{0.0, 0.0}, {1032.0, 1376.0}}
+              Other, 0x105bb68d0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                Other, 0x105bb6450, {{0.0, 0.0}, {1032.0, 1376.0}}
+                  Other, 0x105bb6570, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x105bb6690, {{-100.0, 0.0}, {420.0, 1376.0}}
+                      NavigationBar, 0x105a3a5a0, {{-100.0, 24.0}, {420.0, 102.0}}, identifier: 'Flexi-Note'
+                        Button, 0x105c51050, {{258.0, 27.0}, {46.0, 44.0}}, label: 'Settings'
+                        StaticText, 0x105c6af90, {{24.0, 77.5}, {165.0, 41.0}}, label: 'Flexi-Note'
+                      Other, 0x105c68990, {{-100.0, 0.0}, {420.0, 1376.0}}
+                        Other, 0x105c67520, {{-100.0, 0.0}, {420.0, 1376.0}}
+                          Other, 0x105c55190, {{-100.0, 0.0}, {420.0, 1376.0}}
+                            Other, 0x105c55830, {{-100.0, 0.0}, {420.0, 1376.0}}
+                              CollectionView, 0x105c57db0, {{-100.0, 0.0}, {420.0, 1376.0}}, label: 'Sidebar'
+                                Other, 0x105c554f0, {{-166.0, -2626.0}, {552.0, 2938.0}}
+                                  Other, 0x105c54a90, {{-166.0, -2626.0}, {552.0, 2938.0}}
+                                Other, 0x105c57a60, {{-100.0, 0.0}, {420.0, 1376.0}}
+                                Cell, 0x105c50980, {{16.0, 126.0}, {288.0, 44.0}}, Focused, Selected
+                                  Other, 0x105c68d00, {{16.0, 126.0}, {288.0, 44.0}}
+                                    Other, 0x105c67bf0, {{16.0, 126.0}, {288.0, 44.0}}
+                                    Other, 0x105c69060, {{16.0, 126.0}, {288.0, 44.0}}
+                                      Other, 0x105c58140, {{16.0, 126.0}, {288.0, 44.0}}
+                                  Other, 0x105c682d0, {{16.0, 126.0}, {288.0, 44.0}}
+                                    Other, 0x105c63dd0, {{16.0, 126.0}, {288.0, 44.0}}
+                                      Other, 0x105c5f250, {{16.0, 126.0}, {288.0, 44.0}}
+                                        Image, 0x105c5f5a0, {{25.0, 136.5}, {26.0, 23.0}}, identifier: 'house', label: 'Home', Selected
+                                        StaticText, 0x105c64f10, {{16.0, 126.0}, {288.0, 44.0}}, label: 'Home', Selected
+                                Cell, 0x105c659f0, {{16.0, 170.0}, {288.0, 44.0}}
+                                  Other, 0x105c6a1c0, {{16.0, 170.0}, {288.0, 44.0}}
+                                  Other, 0x105c5aa70, {{16.0, 170.0}, {288.0, 44.0}}
+                                    Other, 0x105c68640, {{16.0, 170.0}, {288.0, 44.0}}
+                                      Other, 0x105c5e4b0, {{16.0, 170.0}, {288.0, 44.0}}
+                                        Image, 0x105c66af0, {{26.0, 180.5}, {24.0, 23.0}}, identifier: 'star', label: 'Favorite'
+                                        StaticText, 0x105c67f70, {{16.0, 170.0}, {288.0, 44.0}}, label: 'Favourites'
+                                Cell, 0x105c66e70, {{16.0, 214.0}, {288.0, 44.0}}
+                                  Other, 0x105c5e800, {{16.0, 214.0}, {288.0, 44.0}}
+                                  Other, 0x105bb67b0, {{16.0, 214.0}, {288.0, 44.0}}
+                                    Other, 0x105bb69f0, {{16.0, 214.0}, {288.0, 44.0}}
+                                      Other, 0x105bb6b10, {{16.0, 214.0}, {288.0, 44.0}}
+                                        Image, 0x105bb6c30, {{27.0, 225.0}, {22.0, 22.0}}, identifier: 'clock', label: 'Clock'
+                                        StaticText, 0x105a06c90, {{16.0, 214.0}, {288.0, 44.0}}, label: 'Recent'
+                                Cell, 0x105a63960, {{16.0, 258.0}, {288.0, 44.0}}
+                                  Other, 0x105a35640, {{16.0, 258.0}, {288.0, 44.0}}
+                                    Other, 0x105a65670, {{16.0, 258.0}, {288.0, 44.0}}
+                                  Other, 0x105a36220, {{16.0, 258.0}, {288.0, 44.0}}
+                                    Other, 0x105a3bdd0, {{16.0, 258.0}, {288.0, 44.0}}
+                                      Other, 0x105a35be0, {{16.0, 258.0}, {288.0, 44.0}}
+                                        Image, 0x105a2ef50, {{27.5, 268.0}, {21.0, 24.0}}, identifier: 'trash', label: 'Trash'
+                                        StaticText, 0x105a62ce0, {{16.0, 258.0}, {288.0, 44.0}}, label: 'Trash'
+                                Other, 0x105a36970, {{-166.0, 312.0}, {552.0, 2850.0}}
+                                  Other, 0x105a628c0, {{-166.0, 312.0}, {552.0, 2850.0}}
+                                Cell, 0x105a372f0, {{16.0, 312.0}, {288.0, 44.0}}
+                                  Other, 0x105a39f60, {{16.0, 312.0}, {288.0, 44.0}}
+                                  Other, 0x105bb6d50, {{16.0, 312.0}, {288.0, 44.0}}
+                                    Other, 0x105bb6e70, {{16.0, 312.0}, {288.0, 44.0}}
+                                      Other, 0x105bb6f90, {{16.0, 312.0}, {288.0, 44.0}}
+                                        StaticText, 0x105bb70b0, {{16.0, 312.0}, {288.0, 44.0}}, label: 'Folders'
+                                Cell, 0x105bb71d0, {{16.0, 356.0}, {288.0, 44.0}}
+                                  Other, 0x105bb72f0, {{16.0, 356.0}, {288.0, 44.0}}
+                                  Other, 0x105bb7410, {{16.0, 356.0}, {288.0, 44.0}}
+                                    Other, 0x105bb7530, {{16.0, 356.0}, {288.0, 44.0}}
+                                      Other, 0x105bb7650, {{16.0, 356.0}, {288.0, 44.0}}
+                                        Button, 0x105bb7770, {{16.0, 356.0}, {288.0, 44.0}}, label: 'New folder'
+                                          Image, 0x105bb7890, {{26.0, 367.5}, {30.0, 21.5}}, identifier: 'folder.badge.plus', label: 'New Folder'
+                                          StaticText, 0x105bb79b0, {{26.0, 367.5}, {119.0, 22.2}}, label: 'New folder'
+                                Other, 0x105bb8e10, {{287.0, 74.0}, {30.0, 1277.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                  Other, 0x105bb8f30, {{314.0, 1018.0}, {3.0, 330.0}}
+                                Other, 0x105bb9050, {{287.0, 74.0}, {30.0, 1277.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                  Other, 0x105bb9170, {{314.0, 1018.0}, {3.0, 330.0}}
+                    Other, 0x105bb9290, {{0.0, 0.0}, {1032.0, 1376.0}}
+                      NavigationBar, 0x105bb93b0, {{0.0, 24.0}, {1032.0, 102.0}}, identifier: 'Home'
+                        Button, 0x105a37930, {{9.0, 27.0}, {52.5, 44.0}}, identifier: 'BackButton', label: 'Flexi-Note'
+                        Button, 0x105a37a50, {{663.5, 27.0}, {44.5, 44.0}}, label: 'New'
+                        Button, 0x105a37b70, {{716.0, 27.0}, {48.0, 44.0}}, label: 'More'
+                        SearchField, 0x105a37c90, {{772.0, 31.0}, {240.0, 36.0}}, label: 'Search notes', placeholderValue: 'Search notes'
+                          Image, 0x105a37db0, {{778.0, 39.5}, {20.5, 18.5}}, identifier: 'magnifyingglass', label: 'Search'
+                        StaticText, 0x105a37ed0, {{20.0, 77.5}, {94.5, 41.0}}, label: 'Home'
+                      Other, 0x105a37ff0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                        Other, 0x105a38110, {{0.0, 0.0}, {1032.0, 1376.0}}
+                          Other, 0x105a38230, {{0.0, 0.0}, {1032.0, 1376.0}}
+                            Other, 0x105a38350, {{0.0, 0.0}, {1032.0, 1376.0}}
+                              Image, 0x105a38470, {{495.0, 636.5}, {50.5, 50.5}}, identifier: 'square.and.pencil', label: 'Compose'
+                              StaticText, 0x105a38590, {{451.8, 636.5}, {128.5, 95.5}}, label: 'No notes yet'
+                              StaticText, 0x105a386b0, {{376.0, 735.0}, {280.0, 18.0}}, label: 'Make a note, or import a PDF to write on.'
+                              Button, 0x105a387d0, {{473.5, 773.0}, {85.5, 28.0}}, label: 'New note'
+                              Button, 0x105a68480, {{477.5, 821.0}, {77.5, 18.0}}, label: 'Import PDF'
+                    Other, 0x105a685a0, {{0.0, 0.0}, {1032.0, 1376.0}}
+                    Other, 0x105a686c0, {{320.0, 0.0}, {712.0, 1376.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+                    Other, 0x105c671d0, {{320.0, 0.0}, {1.0, 1376.0}}
+                    Other, 0x105c5e150, {{320.0, 0.0}, {0.5, 1376.0}}, value: 100%
+    Window, 0x105c63a70, {{0.0, 0.0}, {1032.0, 1376.0}}
+      Other, 0x105c64810, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x105c64bb0, {{0.0, 0.0}, {1032.0, 1376.0}}
+        Other, 0x105c64140, {{0.0, 1376.0}, {1032.0, 347.5}}
+Path to element:
+ →Application, 0x105bb5d30, pid: 12159, label: 'Flexi-Note'
+Query chain:
+ →Find: Target Application 'com.flexinote'
+  Output: {
+    Application, 0x105a666c0, pid: 12159, label: 'Flexi-Note'
+  }
+)
