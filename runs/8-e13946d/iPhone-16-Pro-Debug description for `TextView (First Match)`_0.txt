@@ -1,0 +1,4 @@
+Query chain:
+ →Find: Target Application 'com.flexinote'
+  ↪︎Find: Descendants matching type TextView
+    ↪︎Find: First Match

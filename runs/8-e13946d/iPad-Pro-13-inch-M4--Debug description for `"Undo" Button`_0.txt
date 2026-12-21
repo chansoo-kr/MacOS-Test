@@ -1,0 +1,4 @@
+Query chain:
+ →Find: Target Application 'com.flexinote'
+  ↪︎Find: Descendants matching type Button
+    ↪︎Find: Elements matching predicate '"Undo" IN identifiers'

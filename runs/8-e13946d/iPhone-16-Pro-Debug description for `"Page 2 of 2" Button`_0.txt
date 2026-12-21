@@ -1,0 +1,4 @@
+Query chain:
+ →Find: Target Application 'com.flexinote'
+  ↪︎Find: Descendants matching type Button
+    ↪︎Find: Elements matching predicate '"Page 2 of 2" IN identifiers'

@@ -1,0 +1,595 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild -project iosApp/FlexiNote.xcodeproj -scheme FlexiNote -destination "platform=iOS Simulator,id=6EC56D3C-F026-40AB-93B1-E259E90D3775" -derivedDataPath build/sim -resultBundlePath build/iPad-Pro-13-inch-M4-.xcresult test-without-building
+
+Writing result bundle at path:
+	/Users/runner/work/MacOS-Test/MacOS-Test/app/build/iPad-Pro-13-inch-M4-.xcresult
+
+2026-12-21 21:38:28.629345+0000 FlexiNoteUITests-Runner[7301:26263] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-21 21:38:36.250.
+Test Suite 'FlexiNoteUITests.xctest' started at 2026-12-21 21:38:36.250.
+Test Suite 'FlexiNoteUITests' started at 2026-12-21 21:38:36.250.
+Test Case '-[FlexiNoteUITests.FlexiNoteUITests test01LibrarySidebarSettings]' started.
+    t =     0.00s Start Test at 2026-12-21 21:38:36.251
+    t =     0.82s Set Up
+    t =     0.83s     Setting device orientation to Portrait
+    t =     0.85s         Device orientation changed to Portrait
+    t =     0.90s         Wait for com.apple.springboard to idle
+    t =     1.05s Open com.flexinote
+    t =     1.05s     Launch com.flexinote
+    t =     8.98s         Setting up automation session
+    t =    11.17s         Wait for com.flexinote to idle
+    t =    14.72s Waiting 8.0s for "No notes yet" StaticText to exist
+    t =    15.78s     Checking `Expect predicate `existsNoRetry == 1` for object "No notes yet" StaticText`
+    t =    15.78s         Checking existence of `"No notes yet" StaticText`
+    t =    16.27s Added attachment named 'ipad-01-library-empty'
+    t =    16.27s Checking existence of `"Favourites" StaticText`
+    t =    16.31s Waiting 3.0s for Button (First Match) to exist
+    t =    17.33s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    17.33s         Checking existence of `Button (First Match)`
+    t =    17.37s Tap Button (First Match)
+    t =    17.37s     Wait for com.flexinote to idle
+    t =    17.38s     Find the Button (First Match)
+    t =    17.41s     Check for interrupting elements affecting "ToggleSidebar" Button
+    t =    17.47s     Synthesize event
+    t =    17.90s     Wait for com.flexinote to idle
+    t =    18.13s Waiting 8.0s for "Favourites" StaticText to exist
+    t =    19.18s     Checking `Expect predicate `existsNoRetry == 1` for object "Favourites" StaticText`
+    t =    19.18s         Checking existence of `"Favourites" StaticText`
+    t =    19.48s Added attachment named 'ipad-02-sidebar'
+    t =    19.48s Waiting 8.0s for "Settings" Button to exist
+    t =    20.51s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" Button`
+    t =    20.51s         Checking existence of `"Settings" Button`
+    t =    20.54s Tap "Settings" Button
+    t =    20.54s     Wait for com.flexinote to idle
+    t =    20.54s     Find the "Settings" Button
+    t =    20.58s     Check for interrupting elements affecting "Settings" Button
+    t =    20.63s     Synthesize event
+    t =    20.93s     Wait for com.flexinote to idle
+    t =    21.38s Waiting 8.0s for "Settings" NavigationBar to exist
+    t =    22.43s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" NavigationBar`
+    t =    22.43s         Checking existence of `"Settings" NavigationBar`
+    t =    22.60s Checking existence of `"Draw with finger" Switch`
+    t =    23.09s Added attachment named 'ipad-03-settings'
+    t =    23.09s Waiting 8.0s for "AI connection" StaticText to exist
+    t =    24.11s     Checking `Expect predicate `existsNoRetry == 1` for object "AI connection" StaticText`
+    t =    24.12s         Checking existence of `"AI connection" StaticText`
+    t =    24.56s Tap "AI connection" StaticText
+    t =    24.56s     Wait for com.flexinote to idle
+    t =    24.56s     Find the "AI connection" StaticText
+    t =    24.84s     Check for interrupting elements affecting "AI connection" StaticText
+    t =    24.95s     Synthesize event
+    t =    25.27s     Wait for com.flexinote to idle
+    t =    25.35s Waiting 8.0s for "AI connection" NavigationBar to exist
+    t =    26.38s     Checking `Expect predicate `existsNoRetry == 1` for object "AI connection" NavigationBar`
+    t =    26.38s         Checking existence of `"AI connection" NavigationBar`
+    t =    26.75s Added attachment named 'ipad-04-ai-connection'
+    t =    26.75s Waiting 8.0s for Button (First Match) to exist
+    t =    27.78s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    27.78s         Checking existence of `Button (First Match)`
+    t =    27.86s Tap Button (First Match)
+    t =    27.86s     Wait for com.flexinote to idle
+    t =    27.86s     Find the Button (First Match)
+    t =    27.97s     Check for interrupting elements affecting "Settings" Button
+    t =    28.14s     Synthesize event
+    t =    28.45s     Wait for com.flexinote to idle
+    t =    28.85s Waiting 8.0s for "Done" Button to exist
+    t =    29.85s     Checking `Expect predicate `existsNoRetry == 1` for object "Done" Button`
+    t =    29.85s         Checking existence of `"Done" Button`
+    t =    30.00s Tap "Done" Button
+    t =    30.00s     Wait for com.flexinote to idle
+    t =    30.00s     Find the "Done" Button
+    t =    30.11s     Check for interrupting elements affecting "Done" Button
+    t =    30.21s     Synthesize event
+    t =    30.52s     Wait for com.flexinote to idle
+    t =    30.99s Waiting 2.0s for "Settings" NavigationBar to exist
+    t =    32.00s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" NavigationBar`
+    t =    32.00s         Checking existence of `"Settings" NavigationBar`
+    t =    32.06s         Capturing element debug description
+    t =    33.00s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" NavigationBar`
+    t =    33.00s         Checking existence of `"Settings" NavigationBar`
+    t =    33.05s         Capturing element debug description
+    t =    33.05s     Checking existence of `"Settings" NavigationBar`
+    t =    33.10s Collecting debug information to assist test failure triage
+    t =    33.10s     Requesting snapshot of accessibility hierarchy for app with pid 7922
+    t =    33.22s Tear Down
+Test Case '-[FlexiNoteUITests.FlexiNoteUITests test01LibrarySidebarSettings]' passed (33.514 seconds).
+Test Case '-[FlexiNoteUITests.FlexiNoteUITests test02NewNoteAndEditor]' started.
+    t =     0.00s Start Test at 2026-12-21 21:39:09.766
+    t =     0.06s Set Up
+    t =     0.06s     Setting device orientation to Portrait
+    t =     0.08s         Wait for com.flexinote to idle
+    t =     0.09s Open com.flexinote
+    t =     0.09s     Launch com.flexinote
+    t =     0.09s         Terminate com.flexinote:7922
+    t =     1.99s         Setting up automation session
+    t =     3.82s         Wait for com.flexinote to idle
+    t =     5.82s Waiting 8.0s for "No notes yet" StaticText to exist
+    t =     6.84s     Checking `Expect predicate `existsNoRetry == 1` for object "No notes yet" StaticText`
+    t =     6.84s         Checking existence of `"No notes yet" StaticText`
+    t =     6.97s Waiting 8.0s for "New" Button to exist
+    t =     8.03s     Checking `Expect predicate `existsNoRetry == 1` for object "New" Button`
+    t =     8.03s         Checking existence of `"New" Button`
+    t =     8.06s Tap "New" Button
+    t =     8.06s     Wait for com.flexinote to idle
+    t =     8.07s     Find the "New" Button
+    t =     8.09s     Check for interrupting elements affecting "New" Button
+    t =     8.15s     Synthesize event
+    t =     8.46s     Wait for com.flexinote to idle
+    t =     9.71s Waiting 8.0s for "New note…" Button to exist
+    t =    10.73s     Checking `Expect predicate `existsNoRetry == 1` for object "New note…" Button`
+    t =    10.73s         Checking existence of `"New note…" Button`
+    t =    10.98s         Capturing element debug description
+    t =    11.72s     Checking `Expect predicate `existsNoRetry == 1` for object "New note…" Button`
+    t =    11.72s         Checking existence of `"New note…" Button`
+    t =    11.80s         Capturing element debug description
+    t =    12.74s     Checking `Expect predicate `existsNoRetry == 1` for object "New note…" Button`
+    t =    12.74s         Checking existence of `"New note…" Button`
+    t =    12.89s         Capturing element debug description
+    t =    13.73s     Checking `Expect predicate `existsNoRetry == 1` for object "New note…" Button`
+    t =    13.73s         Checking existence of `"New note…" Button`
+    t =    13.80s         Capturing element debug description
+    t =    14.72s     Checking `Expect predicate `existsNoRetry == 1` for object "New note…" Button`
+    t =    14.72s         Checking existence of `"New note…" Button`
+    t =    14.80s         Capturing element debug description
+    t =    15.73s     Checking `Expect predicate `existsNoRetry == 1` for object "New note…" Button`
+    t =    15.73s         Checking existence of `"New note…" Button`
+    t =    15.83s         Capturing element debug description
+    t =    16.73s     Checking `Expect predicate `existsNoRetry == 1` for object "New note…" Button`
+    t =    16.73s         Checking existence of `"New note…" Button`
+    t =    16.79s         Capturing element debug description
+    t =    17.71s     Checking `Expect predicate `existsNoRetry == 1` for object "New note…" Button`
+    t =    17.71s         Checking existence of `"New note…" Button`
+    t =    17.78s         Capturing element debug description
+    t =    17.78s     Checking existence of `"New note…" Button`
+    t =    17.84s Collecting debug information to assist test failure triage
+    t =    17.84s     Requesting snapshot of accessibility hierarchy for app with pid 8991
+/Users/runner/work/MacOS-Test/MacOS-Test/app/iosApp/FlexiNoteUITests/FlexiNoteUITests.swift:47: error: -[FlexiNoteUITests.FlexiNoteUITests test02NewNoteAndEditor] : XCTAssertTrue failed - "New note…" Button did not appear
+    t =    23.95s Added attachment named 'ipad-05-new-menu'
+    t =    23.95s Waiting 8.0s for "New note…" Button to exist
+    t =    25.00s     Checking `Expect predicate `existsNoRetry == 1` for object "New note…" Button`
+    t =    25.00s         Checking existence of `"New note…" Button`
+    t =    25.17s         Capturing element debug description
+    t =    26.00s     Checking `Expect predicate `existsNoRetry == 1` for object "New note…" Button`
+    t =    26.00s         Checking existence of `"New note…" Button`
+    t =    26.16s         Capturing element debug description
+    t =    26.99s     Checking `Expect predicate `existsNoRetry == 1` for object "New note…" Button`
+    t =    26.99s         Checking existence of `"New note…" Button`
+    t =    27.17s         Capturing element debug description
+    t =    28.00s     Checking `Expect predicate `existsNoRetry == 1` for object "New note…" Button`
+    t =    28.00s         Checking existence of `"New note…" Button`
+    t =    28.20s         Capturing element debug description
+    t =    29.00s     Checking `Expect predicate `existsNoRetry == 1` for object "New note…" Button`
+    t =    29.00s         Checking existence of `"New note…" Button`
+    t =    29.55s         Capturing element debug description
+    t =    29.96s     Checking `Expect predicate `existsNoRetry == 1` for object "New note…" Button`
+    t =    29.97s         Checking existence of `"New note…" Button`
+    t =    30.41s         Capturing element debug description
+    t =    31.02s     Checking `Expect predicate `existsNoRetry == 1` for object "New note…" Button`
+    t =    31.02s         Checking existence of `"New note…" Button`
+    t =    31.33s         Capturing element debug description
+    t =    31.96s     Checking `Expect predicate `existsNoRetry == 1` for object "New note…" Button`
+    t =    31.96s         Checking existence of `"New note…" Button`
+    t =    32.25s         Capturing element debug description
+    t =    32.25s     Checking existence of `"New note…" Button`
+    t =    32.65s Collecting debug information to assist test failure triage
+    t =    32.65s     Requesting snapshot of accessibility hierarchy for app with pid 8991
+/Users/runner/work/MacOS-Test/MacOS-Test/app/iosApp/FlexiNoteUITests/FlexiNoteUITests.swift:49: error: -[FlexiNoteUITests.FlexiNoteUITests test02NewNoteAndEditor] : XCTAssertTrue failed - "New note…" Button did not appear
+    t =    32.76s Waiting 8.0s for "New note" NavigationBar to exist
+    t =    33.80s     Checking `Expect predicate `existsNoRetry == 1` for object "New note" NavigationBar`
+    t =    33.80s         Checking existence of `"New note" NavigationBar`
+    t =    33.85s Waiting 8.0s for "Name" TextField to exist
+    t =    34.87s     Checking `Expect predicate `existsNoRetry == 1` for object "Name" TextField`
+    t =    34.87s         Checking existence of `"Name" TextField`
+    t =    35.01s Tap "Name" TextField
+    t =    35.01s     Wait for com.flexinote to idle
+    t =    35.01s     Find the "Name" TextField
+    t =    35.15s     Check for interrupting elements affecting "Name" TextField
+    t =    35.24s     Synthesize event
+    t =    35.67s     Wait for com.flexinote to idle
+    t =    37.83s Type 'Calculus' into "Name" TextField
+    t =    37.86s     Wait for com.flexinote to idle
+    t =    38.26s     Find the "Name" TextField
+    t =    38.84s     Check for interrupting elements affecting "Name" TextField
+    t =    39.07s     Synthesize event
+    t =    39.43s     Wait for com.flexinote to idle
+    t =    39.63s Added attachment named 'ipad-06-new-note-sheet'
+    t =    39.63s Waiting 8.0s for "Create" Button to exist
+    t =    40.67s     Checking `Expect predicate `existsNoRetry == 1` for object "Create" Button`
+    t =    40.67s         Checking existence of `"Create" Button`
+    t =    40.89s Tap "Create" Button
+    t =    40.89s     Wait for com.flexinote to idle
+    t =    40.89s     Find the "Create" Button
+    t =    41.13s     Check for interrupting elements affecting "Create" Button
+    t =    41.21s     Synthesize event
+    t =    41.53s     Wait for com.flexinote to idle
+    t =    43.67s Waiting 15.0s for "Calculus" NavigationBar to exist
+    t =    44.71s     Checking `Expect predicate `existsNoRetry == 1` for object "Calculus" NavigationBar`
+    t =    44.71s         Checking existence of `"Calculus" NavigationBar`
+    t =    44.84s Waiting 8.0s for "Undo" Button to exist
+    t =    45.87s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    45.87s         Checking existence of `"Undo" Button`
+    t =    45.99s Find the "Undo" Button
+    t =    46.06s Waiting 5.0s for "Page 1 of 1" Button to exist
+    t =    47.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Page 1 of 1" Button`
+    t =    47.07s         Checking existence of `"Page 1 of 1" Button`
+    t =    47.38s Added attachment named 'ipad-07-editor-empty'
+    t =    47.38s Press Window (First Match)[0.30, 0.42] for 0.1 seconds, then drag to Window (First Match)[0.70, 0.46] with velocity of 250.00 pixels per second, and then hold for 0.1 seconds 
+    t =    47.38s     Wait for com.flexinote to idle
+    t =    47.38s     Find the Window (First Match)
+    t =    47.42s     Check for interrupting elements affecting Window
+    t =    47.60s     Synthesize event
+    t =    47.63s         Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    47.65s         Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    47.67s         Find the Window (First Match)
+    t =    47.71s         Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    47.74s         Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    49.82s     Wait for com.flexinote to idle
+    t =    49.88s Press Window (First Match)[0.34, 0.52] for 0.1 seconds, then drag to Window (First Match)[0.62, 0.64] with velocity of 250.00 pixels per second, and then hold for 0.1 seconds 
+    t =    49.88s     Wait for com.flexinote to idle
+    t =    49.96s     Find the Window (First Match)
+    t =    50.03s     Check for interrupting elements affecting Window
+    t =    50.18s     Synthesize event
+    t =    50.20s         Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    50.51s         Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    50.54s         Find the Window (First Match)
+    t =    50.69s         Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    50.88s         Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    52.58s     Wait for com.flexinote to idle
+    t =    52.59s Press Window (First Match)[0.42, 0.40] for 0.1 seconds, then drag to Window (First Match)[0.44, 0.68] with velocity of 250.00 pixels per second, and then hold for 0.1 seconds 
+    t =    52.59s     Wait for com.flexinote to idle
+    t =    52.59s     Find the Window (First Match)
+    t =    52.62s     Check for interrupting elements affecting Window
+    t =    52.70s     Synthesize event
+    t =    52.72s         Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    52.74s         Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    52.75s         Find the Window (First Match)
+    t =    52.77s         Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    52.81s         Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    54.71s     Wait for com.flexinote to idle
+    t =    55.73s Checking `Expect predicate `isEnabled == 1` for object "Undo" Button`
+    t =    55.73s     Find the "Undo" Button
+    t =    55.90s     Capturing element debug description
+    t =    56.76s Checking `Expect predicate `isEnabled == 1` for object "Undo" Button`
+    t =    56.76s     Find the "Undo" Button
+    t =    56.85s     Capturing element debug description
+    t =    57.77s Checking `Expect predicate `isEnabled == 1` for object "Undo" Button`
+    t =    57.77s     Find the "Undo" Button
+    t =    57.87s     Capturing element debug description
+    t =    58.73s Checking `Expect predicate `isEnabled == 1` for object "Undo" Button`
+    t =    58.73s     Find the "Undo" Button
+    t =    58.82s     Capturing element debug description
+    t =    59.76s Checking `Expect predicate `isEnabled == 1` for object "Undo" Button`
+    t =    59.76s     Find the "Undo" Button
+    t =    59.87s     Capturing element debug description
+    t =    60.80s Checking `Expect predicate `isEnabled == 1` for object "Undo" Button`
+    t =    60.80s     Find the "Undo" Button
+    t =    60.90s     Capturing element debug description
+    t =    61.73s Checking `Expect predicate `isEnabled == 1` for object "Undo" Button`
+    t =    61.73s     Find the "Undo" Button
+    t =    61.85s     Capturing element debug description
+    t =    62.73s Checking `Expect predicate `isEnabled == 1` for object "Undo" Button`
+    t =    62.73s     Find the "Undo" Button
+    t =    62.84s     Capturing element debug description
+/Users/runner/work/MacOS-Test/MacOS-Test/app/iosApp/FlexiNoteUITests/FlexiNoteUITests.swift:63: error: -[FlexiNoteUITests.FlexiNoteUITests test02NewNoteAndEditor] : XCTAssertTrue failed - ink reaches the note: undo becomes possible
+    t =    63.12s Added attachment named 'ipad-08-editor-ink'
+    t =    63.12s Waiting 8.0s for "Undo" Button to exist
+    t =    64.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    64.15s         Checking existence of `"Undo" Button`
+    t =    64.25s Tap "Undo" Button
+    t =    64.25s     Wait for com.flexinote to idle
+    t =    64.26s     Find the "Undo" Button
+    t =    64.34s     Check for interrupting elements affecting "Undo" Button
+    t =    64.45s     Synthesize event
+    t =    64.81s     Wait for com.flexinote to idle
+    t =    65.17s Waiting 8.0s for "Redo" Button to exist
+    t =    66.17s     Checking `Expect predicate `existsNoRetry == 1` for object "Redo" Button`
+    t =    66.17s         Checking existence of `"Redo" Button`
+    t =    66.27s Tap "Redo" Button
+    t =    66.27s     Wait for com.flexinote to idle
+    t =    66.27s     Find the "Redo" Button
+    t =    66.39s     Check for interrupting elements affecting "Redo" Button
+    t =    66.46s     Synthesize event
+    t =    66.81s     Wait for com.flexinote to idle
+    t =    67.12s Find the "Undo" Button
+    t =    67.20s     Collecting debug information to assist test failure triage
+    t =    67.20s         Requesting snapshot of accessibility hierarchy for app with pid 8991
+    t =    67.38s     Requesting snapshot of accessibility hierarchy for app with pid 8991
+    t =    67.53s     Find: Descendants matching type Button
+    t =    67.53s     Find: Elements matching predicate '"Undo" IN identifiers'
+    t =    67.63s     Requesting snapshot of accessibility hierarchy for app with pid 8991
+    t =    67.75s     Find: Descendants matching type Button
+    t =    67.75s     Find: Elements matching predicate '"Undo" IN identifiers'
+    t =    67.75s     Requesting snapshot of accessibility hierarchy for app with pid 8991
+    t =    67.91s     Find: Descendants matching type Button
+    t =    67.92s     Requesting snapshot of accessibility hierarchy for app with pid 8991
+    t =    68.30s     Requesting snapshot of accessibility hierarchy for app with pid 8991
+/Users/runner/work/MacOS-Test/MacOS-Test/app/iosApp/FlexiNoteUITests/FlexiNoteUITests.swift:68: error: -[FlexiNoteUITests.FlexiNoteUITests test02NewNoteAndEditor] : Failed to get matching snapshot: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x600002126580>.
+Sparse tree of matches:
+→Application, pid: 8991, label: 'Flexi-Note'
+  ↳Window (Main)
+  ⋅ ↳Other
+  ⋅   ↳Other
+  ⋅     ↳Other
+  ⋅       ↳Other
+  ⋅         ↳Other
+  ⋅           ↳Other
+  ⋅             ↳Other
+  ⋅               ↳Other
+  ⋅                 ↳NavigationBar, identifier: 'Calculus'
+  ⋅                   ↳Button, label: 'Undo'
+  ↳Window
+    ↳Other
+      ↳Other
+        ↳Other
+          ↳Other, identifier: 'Drawing-Palette'
+            ↳Other
+              ↳Other
+                ↳Other
+                  ↳Other
+                    ↳Other
+                      ↳Other
+                        ↳Other
+                          ↳Button, identifier: 'Undo-Button', label: 'Undo'
+Possibly caused by runtime issues:
+Automation type mismatch: computed Button from legacy attributes vs StaticText from modern attribute. Input attributes and values: {
+    "XC_kAXXCAttributeAutomationType" = 48;
+    "XC_kAXXCAttributeElementBaseType" = UILabel;
+    "XC_kAXXCAttributeElementType" = UILabel;
+    "XC_kAXXCAttributeTraits" = 146028888065;
+}
+See test report attachments for more detail.
+    t =    68.54s Tear Down
+Test Case '-[FlexiNoteUITests.FlexiNoteUITests test02NewNoteAndEditor]' failed (68.832 seconds).
+Test Case '-[FlexiNoteUITests.FlexiNoteUITests test03NoteStaysAfterRelaunch]' started.
+    t =     0.00s Start Test at 2026-12-21 21:40:18.601
+    t =     0.12s Set Up
+    t =     0.12s         Setting device orientation to Portrait
+    t =     0.12s             Wait for com.flexinote to idle
+    t =     0.23s     Open com.flexinote
+    t =     0.24s         Launch com.flexinote
+    t =     0.24s             Terminate com.flexinote:8991
+    t =     3.44s             Setting up automation session
+    t =     6.14s             Wait for com.flexinote to idle
+    t =     8.32s     Waiting 8.0s for "No notes yet" StaticText to exist
+    t =     9.32s         Checking `Expect predicate `existsNoRetry == 1` for object "No notes yet" StaticText`
+    t =     9.33s             Checking existence of `"No notes yet" StaticText`
+    t =     9.45s     Waiting 8.0s for "New" Button to exist
+    t =    10.50s         Checking `Expect predicate `existsNoRetry == 1` for object "New" Button`
+    t =    10.50s             Checking existence of `"New" Button`
+    t =    10.53s     Tap "New" Button
+    t =    10.53s         Wait for com.flexinote to idle
+    t =    10.53s         Find the "New" Button
+    t =    10.58s         Check for interrupting elements affecting "New" Button
+    t =    10.63s         Synthesize event
+    t =    10.94s         Wait for com.flexinote to idle
+    t =    11.39s     Waiting 8.0s for "Quick note" Button to exist
+    t =    12.41s         Checking `Expect predicate `existsNoRetry == 1` for object "Quick note" Button`
+    t =    12.41s             Checking existence of `"Quick note" Button`
+    t =    12.73s             Capturing element debug description
+    t =    13.40s         Checking `Expect predicate `existsNoRetry == 1` for object "Quick note" Button`
+    t =    13.40s             Checking existence of `"Quick note" Button`
+    t =    13.61s             Capturing element debug description
+    t =    14.43s         Checking `Expect predicate `existsNoRetry == 1` for object "Quick note" Button`
+    t =    14.43s             Checking existence of `"Quick note" Button`
+    t =    14.62s             Capturing element debug description
+    t =    15.43s         Checking `Expect predicate `existsNoRetry == 1` for object "Quick note" Button`
+    t =    15.43s             Checking existence of `"Quick note" Button`
+    t =    15.70s             Capturing element debug description
+    t =    16.43s         Checking `Expect predicate `existsNoRetry == 1` for object "Quick note" Button`
+    t =    16.43s             Checking existence of `"Quick note" Button`
+    t =    16.84s             Capturing element debug description
+    t =    17.43s         Checking `Expect predicate `existsNoRetry == 1` for object "Quick note" Button`
+    t =    17.43s             Checking existence of `"Quick note" Button`
+    t =    17.74s             Capturing element debug description
+    t =    18.43s         Checking `Expect predicate `existsNoRetry == 1` for object "Quick note" Button`
+    t =    18.43s             Checking existence of `"Quick note" Button`
+    t =    18.61s             Capturing element debug description
+    t =    19.40s         Checking `Expect predicate `existsNoRetry == 1` for object "Quick note" Button`
+    t =    19.40s             Checking existence of `"Quick note" Button`
+    t =    19.63s             Capturing element debug description
+    t =    19.63s         Checking existence of `"Quick note" Button`
+    t =    19.91s     Collecting debug information to assist test failure triage
+    t =    19.91s         Requesting snapshot of accessibility hierarchy for app with pid 12178
+/Users/runner/work/MacOS-Test/MacOS-Test/app/iosApp/FlexiNoteUITests/FlexiNoteUITests.swift:173: error: -[FlexiNoteUITests.FlexiNoteUITests test03NoteStaysAfterRelaunch] : XCTAssertTrue failed - "Quick note" Button did not appear
+    t =    20.04s     Waiting 15.0s for "Undo" Button to exist
+    t =    21.10s         Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    21.10s             Checking existence of `"Undo" Button`
+    t =    21.18s             Capturing element debug description
+    t =    22.10s         Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    22.10s             Checking existence of `"Undo" Button`
+    t =    22.17s             Capturing element debug description
+    t =    23.05s         Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    23.05s             Checking existence of `"Undo" Button`
+    t =    23.12s             Capturing element debug description
+    t =    24.05s         Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    24.05s             Checking existence of `"Undo" Button`
+    t =    24.11s             Capturing element debug description
+    t =    25.05s         Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    25.05s             Checking existence of `"Undo" Button`
+    t =    25.12s             Capturing element debug description
+    t =    26.05s         Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    26.05s             Checking existence of `"Undo" Button`
+    t =    26.13s             Capturing element debug description
+    t =    27.05s         Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    27.05s             Checking existence of `"Undo" Button`
+    t =    27.11s             Capturing element debug description
+    t =    28.04s         Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    28.04s             Checking existence of `"Undo" Button`
+    t =    28.11s             Capturing element debug description
+    t =    29.05s         Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    29.05s             Checking existence of `"Undo" Button`
+    t =    29.12s             Capturing element debug description
+    t =    30.05s         Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    30.05s             Checking existence of `"Undo" Button`
+    t =    30.14s             Capturing element debug description
+    t =    31.05s         Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    31.05s             Checking existence of `"Undo" Button`
+    t =    31.14s             Capturing element debug description
+    t =    32.10s         Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    32.10s             Checking existence of `"Undo" Button`
+    t =    32.20s             Capturing element debug description
+    t =    33.05s         Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    33.05s             Checking existence of `"Undo" Button`
+    t =    33.13s             Capturing element debug description
+    t =    34.05s         Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    34.05s             Checking existence of `"Undo" Button`
+    t =    34.15s             Capturing element debug description
+    t =    35.05s         Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    35.05s             Checking existence of `"Undo" Button`
+    t =    35.14s             Capturing element debug description
+    t =    35.14s         Checking existence of `"Undo" Button`
+    t =    35.22s     Collecting debug information to assist test failure triage
+    t =    35.22s         Requesting snapshot of accessibility hierarchy for app with pid 12178
+/Users/runner/work/MacOS-Test/MacOS-Test/app/iosApp/FlexiNoteUITests/FlexiNoteUITests.swift:174: error: -[FlexiNoteUITests.FlexiNoteUITests test03NoteStaysAfterRelaunch] : XCTAssertTrue failed - "Undo" Button did not appear
+    t =    35.35s     Press Window (First Match)[0.30, 0.42] for 0.1 seconds, then drag to Window (First Match)[0.70, 0.46] with velocity of 250.00 pixels per second, and then hold for 0.1 seconds 
+    t =    35.35s         Wait for com.flexinote to idle
+    t =    35.36s         Find the Window (First Match)
+    t =    35.40s         Check for interrupting elements affecting Window
+    t =    35.48s         Synthesize event
+    t =    35.52s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    35.54s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    35.56s             Find the Window (First Match)
+    t =    35.58s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    35.62s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    37.64s         Wait for com.flexinote to idle
+    t =    38.06s     Press Window (First Match)[0.34, 0.52] for 0.1 seconds, then drag to Window (First Match)[0.62, 0.64] with velocity of 250.00 pixels per second, and then hold for 0.1 seconds 
+    t =    38.06s         Wait for com.flexinote to idle
+    t =    38.08s         Find the Window (First Match)
+    t =    38.13s         Check for interrupting elements affecting Window
+    t =    38.24s         Synthesize event
+    t =    38.26s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    38.27s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    38.28s             Find the Window (First Match)
+    t =    38.31s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    38.34s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    40.03s         Wait for com.flexinote to idle
+    t =    40.36s     Press Window (First Match)[0.42, 0.40] for 0.1 seconds, then drag to Window (First Match)[0.44, 0.68] with velocity of 250.00 pixels per second, and then hold for 0.1 seconds 
+    t =    40.36s         Wait for com.flexinote to idle
+    t =    40.37s         Find the Window (First Match)
+    t =    40.42s         Check for interrupting elements affecting Window
+    t =    40.51s         Synthesize event
+    t =    40.52s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    40.55s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    40.56s             Find the Window (First Match)
+    t =    40.58s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    40.63s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    42.53s         Wait for com.flexinote to idle
+    t =    43.90s     Checking `Expect predicate `isEnabled == 1` for object "Undo" Button`
+    t =    43.90s         Find the "Undo" Button
+    t =    43.97s         Capturing element debug description
+    t =    44.88s     Checking `Expect predicate `isEnabled == 1` for object "Undo" Button`
+    t =    44.88s         Find the "Undo" Button
+    t =    44.95s         Capturing element debug description
+    t =    45.89s     Checking `Expect predicate `isEnabled == 1` for object "Undo" Button`
+    t =    45.89s         Find the "Undo" Button
+    t =    45.98s         Capturing element debug description
+    t =    46.90s     Checking `Expect predicate `isEnabled == 1` for object "Undo" Button`
+    t =    46.90s         Find the "Undo" Button
+    t =    46.96s         Capturing element debug description
+    t =    47.90s     Checking `Expect predicate `isEnabled == 1` for object "Undo" Button`
+    t =    47.90s         Find the "Undo" Button
+    t =    47.99s         Capturing element debug description
+    t =    48.90s     Checking `Expect predicate `isEnabled == 1` for object "Undo" Button`
+    t =    48.90s         Find the "Undo" Button
+    t =    48.96s         Capturing element debug description
+    t =    49.86s     Checking `Expect predicate `isEnabled == 1` for object "Undo" Button`
+    t =    49.86s         Find the "Undo" Button
+    t =    49.92s         Capturing element debug description
+    t =    50.86s     Checking `Expect predicate `isEnabled == 1` for object "Undo" Button`
+    t =    50.86s         Find the "Undo" Button
+    t =    50.92s         Capturing element debug description
+/Users/runner/work/MacOS-Test/MacOS-Test/app/iosApp/FlexiNoteUITests/FlexiNoteUITests.swift:176: error: -[FlexiNoteUITests.FlexiNoteUITests test03NoteStaysAfterRelaunch] : XCTAssertTrue failed
+    t =    52.92s     Terminate com.flexinote:12178
+    t =    77.95s     Open com.flexinote
+    t =    77.95s         Launch com.flexinote
+    t =    79.45s             Setting up automation session
+    t =    82.61s             Wait for com.flexinote to idle
+    t =    85.75s     Waiting 15.0s for "Home" NavigationBar to exist
+    t =    86.77s         Checking `Expect predicate `existsNoRetry == 1` for object "Home" NavigationBar`
+    t =    86.78s             Checking existence of `"Home" NavigationBar`
+    t =    86.97s     Waiting 3.0s for "No notes yet" StaticText to exist
+    t =    87.98s         Checking `Expect predicate `existsNoRetry == 1` for object "No notes yet" StaticText`
+    t =    87.98s             Checking existence of `"No notes yet" StaticText`
+/Users/runner/work/MacOS-Test/MacOS-Test/app/iosApp/FlexiNoteUITests/FlexiNoteUITests.swift:182: error: -[FlexiNoteUITests.FlexiNoteUITests test03NoteStaysAfterRelaunch] : XCTAssertFalse failed - the note is still there after a relaunch
+    t =    88.19s Added attachment named 'ipad-23-library-after-relaunch'
+    t =    88.19s Tear Down
+Test Case '-[FlexiNoteUITests.FlexiNoteUITests test03NoteStaysAfterRelaunch]' failed (88.442 seconds).
+Test Case '-[FlexiNoteUITests.FlexiNoteUITests test04Dark]' started.
+    t =     0.00s Start Test at 2026-12-21 21:41:47.043
+    t =     0.08s Set Up
+    t =     0.08s         Setting device orientation to Portrait
+    t =     0.11s             Wait for com.flexinote to idle
+    t =     0.12s     Open com.flexinote
+    t =     0.12s         Launch com.flexinote
+    t =     0.12s             Terminate com.flexinote:16085
+    t =    13.61s             Setting up automation session
+    t =    15.51s             Wait for com.flexinote to idle
+    t =    18.80s     Waiting 20.0s for "Undo" Button to exist
+    t =    19.86s         Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    19.86s             Checking existence of `"Undo" Button`
+    t =    20.05s     Press Window (First Match)[0.30, 0.42] for 0.1 seconds, then drag to Window (First Match)[0.70, 0.46] with velocity of 250.00 pixels per second, and then hold for 0.1 seconds 
+    t =    20.05s         Wait for com.flexinote to idle
+    t =    20.07s         Find the Window (First Match)
+    t =    20.08s         Check for interrupting elements affecting Window
+    t =    20.17s         Synthesize event
+    t =    20.17s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    20.20s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    20.22s             Find the Window (First Match)
+    t =    20.24s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    20.25s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    22.35s         Wait for com.flexinote to idle
+    t =    22.38s     Press Window (First Match)[0.34, 0.52] for 0.1 seconds, then drag to Window (First Match)[0.62, 0.64] with velocity of 250.00 pixels per second, and then hold for 0.1 seconds 
+    t =    22.38s         Wait for com.flexinote to idle
+    t =    22.40s         Find the Window (First Match)
+    t =    22.60s         Check for interrupting elements affecting Window
+    t =    22.72s         Synthesize event
+    t =    22.73s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    22.75s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    22.76s             Find the Window (First Match)
+    t =    22.78s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    22.83s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    24.52s         Wait for com.flexinote to idle
+    t =    24.53s     Press Window (First Match)[0.42, 0.40] for 0.1 seconds, then drag to Window (First Match)[0.44, 0.68] with velocity of 250.00 pixels per second, and then hold for 0.1 seconds 
+    t =    24.53s         Wait for com.flexinote to idle
+    t =    24.53s         Find the Window (First Match)
+    t =    24.56s         Check for interrupting elements affecting Window
+    t =    24.66s         Synthesize event
+    t =    24.66s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    24.69s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    24.71s             Find the Window (First Match)
+    t =    24.77s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    24.81s             Find the Window at {{0.0, 0.0}, {1032.0, 1376.0}}
+    t =    26.71s         Wait for com.flexinote to idle
+    t =    27.00s Added attachment named 'ipad-24-editor-dark'
+    t =    27.01s     Waiting 8.0s for Button (Element at index 0) to exist
+    t =    28.01s         Checking `Expect predicate `existsNoRetry == 1` for object Button (Element at index 0)`
+    t =    28.01s             Checking existence of `Button (Element at index 0)`
+    t =    28.39s     Tap Button (Element at index 0)
+    t =    28.39s         Wait for com.flexinote to idle
+    t =    28.40s         Find the Button (Element at index 0)
+    t =    28.56s         Check for interrupting elements affecting "Home" Button
+    t =    28.67s         Synthesize event
+    t =    29.12s         Wait for com.flexinote to idle
+    t =    29.54s     Waiting 8.0s for "Home" NavigationBar to exist
+    t =    30.59s         Checking `Expect predicate `existsNoRetry == 1` for object "Home" NavigationBar`
+    t =    30.59s             Checking existence of `"Home" NavigationBar`
+    t =    30.92s Added attachment named 'ipad-25-library-dark'
+    t =    30.92s Tear Down
+Test Case '-[FlexiNoteUITests.FlexiNoteUITests test04Dark]' passed (31.188 seconds).
+Test Suite 'FlexiNoteUITests' failed at 2026-12-21 21:42:18.233.
+	 Executed 4 tests, with 8 failures (0 unexpected) in 221.976 (221.983) seconds
+Test Suite 'FlexiNoteUITests.xctest' failed at 2026-12-21 21:42:18.235.
+	 Executed 4 tests, with 8 failures (0 unexpected) in 221.976 (221.985) seconds
+Test Suite 'All tests' failed at 2026-12-21 21:42:18.236.
+	 Executed 4 tests, with 8 failures (0 unexpected) in 221.976 (221.987) seconds
+2026-12-21 21:43:05.860 xcodebuild[4609:18604] [MT] IDETestOperationsObserverDebug: 302.602 elapsed -- Testing started completed.
+2026-12-21 21:43:05.862 xcodebuild[4609:18604] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 21:43:05.862 xcodebuild[4609:18604] [MT] IDETestOperationsObserverDebug: 302.602 sec, +302.602 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/MacOS-Test/MacOS-Test/app/build/iPad-Pro-13-inch-M4-.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started
